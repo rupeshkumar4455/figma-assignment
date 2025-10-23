@@ -1,0 +1,189 @@
+ <!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Figma Assignment</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+  </head>
+
+  <body
+    class="bg-[#1c1f25] text-gray-200 min-h-screen flex justify-center items-center p-6"
+  >
+    <div class="w-full max-w-7xl flex gap-10">
+      <!-- LEFT HALF EMPTY -->
+      <div class="w-1/2 hidden md:block"></div>
+
+      <!-- RIGHT HALF CONTENT -->
+      <div class="w-full md:w-1/2 flex flex-col gap-6">
+        <!-- FIRST WIDGET: ABOUT / EXPERIENCE / RECOMMENDED -->
+        <div class="bg-[#2b2f38] rounded-2xl shadow-xl p-6">
+          <div class="flex gap-4 mb-4">
+            <button
+              class="tab-btn active-tab px-4 py-2 rounded-xl bg-[#101218] text-white font-semibold"
+              data-tab="about"
+            >
+              About Me
+            </button>
+            <button
+              class="tab-btn px-4 py-2 rounded-xl bg-transparent hover:bg-[#101218]"
+              data-tab="experience"
+            >
+              Experiences
+            </button>
+            <button
+              class="tab-btn px-4 py-2 rounded-xl bg-transparent hover:bg-[#101218]"
+              data-tab="recommended"
+            >
+              Recommended
+            </button>
+          </div>
+
+          <div class="tab-content" id="about">
+            <p>
+              Hello! I'm Rupesh kumar, a 4th-year B.Tech CSE student at NIT
+              Bhopal.
+            </p>
+            <p class="mt-3">
+              I’m passionate about building clean, responsive web interfaces and
+              practical software solutions. I enjoy solving algorithmic
+              problems, learning new technologies, and turning ideas into
+              working projects.
+            </p>
+          </div>
+
+          <div class="tab-content hidden" id="experience">
+            <p>
+              Worked on multiple web development projects using
+              HTML/CSS/JavaScript, and modern frameworks and tools. I have built
+              local projects such as a Flask-based chatbot, created RESTful
+              APIs, and integrated frontends with databases.
+            </p>
+          </div>
+
+          <div class="tab-content hidden" id="recommended">
+            <p>
+              Known for strong problem-solving skills, quick learning, and
+              teamwork. I take ownership of tasks and deliver reliable code.
+            </p>
+          </div>
+        </div>
+
+        <!-- SECOND WIDGET: GALLERY -->
+        <div class="bg-[#2b2f38] rounded-2xl shadow-xl p-6 relative">
+          <div class="flex justify-between items-center mb-4">
+            <h2 class="text-lg font-semibold bg-[#101218] px-4 py-2 rounded-xl">
+              Gallery
+            </h2>
+
+            <!-- BUTTONS + ARROWS -->
+            <div class="flex items-center gap-2">
+              <button
+                id="addImageBtn"
+                class="bg-[#101218] hover:bg-[#171a20] px-4 py-2 rounded-xl text-sm font-semibold"
+              >
+                + ADD IMAGE
+              </button>
+              <button
+                id="prevBtn"
+                class="bg-[#101218] hover:bg-[#171a20] p-2 rounded-xl"
+              >
+                ⬅
+              </button>
+              <button
+                id="nextBtn"
+                class="bg-[#101218] hover:bg-[#171a20] p-2 rounded-xl"
+              >
+                ➡
+              </button>
+            </div>
+          </div>
+
+          <div id="gallery" class="grid grid-cols-3 gap-4 overflow-hidden">
+            <div class="gallery-img overflow-hidden rounded-xl">
+              <img
+                src="https://images.unsplash.com/photo-1501785888041-af3ef285b470"
+                class="w-full h-40 object-cover transition-transform duration-300 hover:scale-110 hover:opacity-80"
+              />
+            </div>
+            <div class="gallery-img overflow-hidden rounded-xl">
+              <img
+                src="https://images.unsplash.com/photo-1491553895911-0055eca6402d"
+                class="w-full h-40 object-cover transition-transform duration-300 hover:scale-110 hover:opacity-80"
+              />
+            </div>
+            <div class="gallery-img overflow-hidden rounded-xl">
+              <img
+                src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e"
+                class="w-full h-40 object-cover transition-transform duration-300 hover:scale-110 hover:opacity-80"
+              />
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      // Tab Switching
+      const tabButtons = document.querySelectorAll(".tab-btn");
+      const tabContents = document.querySelectorAll(".tab-content");
+
+      tabButtons.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          tabButtons.forEach((b) => b.classList.remove("active-tab", "bg-[#101218]"));
+          btn.classList.add("active-tab", "bg-[#101218]");
+          const tabId = btn.getAttribute("data-tab");
+          tabContents.forEach((content) => {
+            content.classList.toggle("hidden", content.id !== tabId);
+          });
+        });
+      });
+
+      // Gallery Image Add
+      const gallery = document.getElementById("gallery");
+      const addImageBtn = document.getElementById("addImageBtn");
+
+      const imageList = [
+        "https://images.unsplash.com/photo-1503264116251-35a269479413",
+        "https://images.unsplash.com/photo-1499084732479-de2c02d45fc4",
+        "https://images.unsplash.com/photo-1495567720989-cebdbdd97913",
+        "https://images.unsplash.com/photo-1504384308090-c894fdcc538d",
+        "https://images.unsplash.com/photo-1503264116251-35a269479413",
+        "https://images.unsplash.com/photo-1499084732479-de2c02d45fc4",
+        "https://images.unsplash.com/photo-1495567720989-cebdbdd97913",
+        "https://images.unsplash.com/photo-1504384308090-c894fdcc538d",
+        "https://images.unsplash.com/photo-1473181488821-2d23949a045a",
+        "https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e",
+        "https://images.unsplash.com/photo-1519681393784-d120267933ba",
+        "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee",
+        "https://images.unsplash.com/photo-1498050108023-c5249f4df085",
+        "https://images.unsplash.com/photo-1504208434309-cb69f4fe52b0",
+      ];
+
+      let imgIndex = 0;
+
+      addImageBtn.addEventListener("click", () => {
+        const newImg = document.createElement("div");
+        newImg.className = "gallery-img overflow-hidden rounded-xl";
+        newImg.innerHTML = `
+          <img src="${imageList[imgIndex]}" 
+          class="w-full h-40 object-cover transition-transform duration-300 hover:scale-110 hover:opacity-80" />
+        `;
+        gallery.appendChild(newImg);
+        imgIndex = (imgIndex + 1) % imageList.length;
+      });
+
+      // Gallery Navigation Arrows
+      const prevBtn = document.getElementById("prevBtn");
+      const nextBtn = document.getElementById("nextBtn");
+
+      prevBtn.addEventListener("click", () => {
+        gallery.scrollBy({ left: -200, behavior: "smooth" });
+      });
+
+      nextBtn.addEventListener("click", () => {
+        gallery.scrollBy({ left: 200, behavior: "smooth" });
+      });
+    </script>
+  </body>
+</html>
